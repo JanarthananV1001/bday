@@ -1,0 +1,807 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+#intro {
+    min-height: 100vh;
+    padding: 60px 25px 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#recap {
+    width: 100%;
+    max-width: 850px;
+    margin: auto 0;
+}
+
+#recap h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 600;
+    margin-bottom: 35px;
+}
+
+#recap p {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    line-height: 1.7;
+    margin: 22px 0;
+    animation: fadeIn 0.6s ease;
+}
+
+button {
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 12px 28px;
+    border: 1px solid white;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+#nextBtn,
+#continueBtn {
+    margin-top: 35px;
+}
+
+#skipBtn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    font-size: 0.9rem;
+    padding: 9px 18px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* AI Hoshino-inspired birthday theme */
+
+#mainPage {
+    position: relative;
+    min-height: 100vh;
+    padding: 45px 20px;
+    background:
+        radial-gradient(ellipse at top, #49266e 0%, #26123f 48%, #10091c 100%);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Birthday heading */
+
+#birthdayTitle {
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: #f2d9ff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: left;
+    text-shadow: 0 0 15px #b66aff;
+    margin: 45px 0 15px;
+}
+
+/* Subtitle */
+
+.welcomeText {
+    color: #e0c3ff;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+/* Stars */
+
+.stars {
+    color: #e5c5ff;
+    font-size: 1.5rem;
+    letter-spacing: 8px;
+    margin: 20px 0;
+    text-shadow: 0 0 12px #c58aff;
+}
+
+/* Navigation layout */
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+.tabBtn {
+    min-height: 76px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #713da0;
+    border: 1px solid #b98be0;
+    color: white;
+    font-size: 1.05rem;
+    transition: 0.2s ease;
+}
+
+.tabBtn:hover {
+    background: #9259c0;
+    box-shadow: 0 0 15px #b66aff;
+}
+
+/* Aditi Files: centred on second row */
+
+.filesTab {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+    min-width: 220px;
+    background: #d9b5f5;
+    color: black;
+    border-color: #f0d9ff;
+}
+
+.filesTab:hover,
+.filesTab.active {
+    background: #f0d9ff;
+    color: black;
+    box-shadow: 0 0 18px #d9b5f5;
+}
+
+/* Selected tab */
+
+.tabBtn.active:not(.filesTab) {
+    background: #a66bd0;
+    box-shadow: 0 0 15px #b66aff;
+}
+
+/* Content panel */
+
+.tabContent {
+    max-width: 850px;
+    min-height: 180px;
+    margin: 35px auto;
+    padding: 35px 20px;
+    background: rgba(69, 37, 99, 0.55);
+    border: 1px solid #895bb5;
+    border-radius: 18px;
+}
+
+.tabPanel h2 {
+    color: #edcfff;
+    text-shadow: 0 0 10px #b66aff;
+    font-size: 1.5rem;
+}
+
+/* Top-left label */
+
+#mainPage::before {
+    content: "for THE caffine addict";
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    color: #e5c5ff;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Smaller screens */
+
+@media (max-width: 550px) {
+    .tabs {
+        grid-template-columns: 1fr;
+    }
+
+    .filesTab {
+        grid-column: 1;
+        width: 100%;
+    }
+
+    #birthdayTitle {
+        font-size: 2rem;
+    }
+}
+
+
+/* ============================= */
+/* QUIZ STYLING */
+/* ============================= */
+
+#quizRules,
+#quizGame,
+#quizResult {
+    color: white;
+    text-align: center;
+}
+
+/* Rules screen */
+
+#quizRules {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+#quizRules h2 {
+    color: #f2d9ff;
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    text-shadow: 0 0 12px #b66aff;
+}
+
+#quizRules p {
+    max-width: 650px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* Question information */
+
+.quizInfo {
+    display: flex;
+    justify-content: space-between;
+    color: #e5c5ff;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+/* Question box */
+
+.questionBox {
+    background: #49266e;
+    border: 1px solid #b98be0;
+    border-radius: 14px;
+    padding: 25px 15px;
+    margin-bottom: 20px;
+}
+
+.questionBox h2 {
+    color: #f2d9ff;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    margin: 0;
+}
+
+/* Options grid */
+
+.optionsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px;
+}
+
+.optionBtn {
+    width: 100%;
+    height: 95px;
+    padding: 12px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+
+    background: #713da0;
+    border: 1px solid #b98be0;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    transition: 0.2s ease;
+}
+
+.optionBtn:hover:not(:disabled) {
+    background: #9259c0;
+    box-shadow: 0 0 12px #b66aff;
+}
+/* Answer feedback */
+
+.optionBtn.correct {
+    background: #23834f;
+    border-color: #65e69a;
+    color: white;
+}
+
+.optionBtn.wrong {
+    background: #a83248;
+    border-color: #ff7188;
+    color: white;
+}
+
+.optionBtn:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+/* Submit / Next button */
+
+#quizActionBtn {
+    margin-top: 25px;
+    min-width: 150px;
+    background: #a66bd0;
+    border-color: #d9b5f5;
+}
+
+#quizActionBtn:hover {
+    background: #c18be8;
+    color: white;
+}
+
+/* Feedback message */
+
+#quizFeedback {
+    color: #e5c5ff;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+/* Q8 popup */
+
+.quizPopup {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.quizPopupContent {
+    background: #17101f;
+    border: 2px solid #ff657a;
+    border-radius: 16px;
+    padding: 35px;
+    text-align: center;
+}
+
+.quizPopupContent h2 {
+    color: #ff657a;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.quizPopupContent button {
+    margin-top: 15px;
+}
+
+/* Q10 special labels */
+
+.optionWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.optionCaption {
+    font-size: 0.7rem;
+    color: #e5c5ff;
+}
+
+/* Final score */
+
+#quizResult {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+#quizResult h2 {
+    color: white;
+}
+
+#finalScore {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: white;
+}
+
+#amazingText {
+    font-size: clamp(3rem, 10vw, 5rem);
+    color: white;
+    margin: 10px 0 25px;
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+    .optionsGrid {
+        gap: 8px;
+    }
+
+    .optionBtn {
+        min-height: 65px;
+        padding: 10px 5px;
+        font-size: 0.9rem;
+    }
+
+    .quizInfo {
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================= */
+/* CLICK ME PRANK */
+/* ============================= */
+
+.prankScreen {
+    min-height: 500px;
+    background: #050505;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    gap: 30px;
+}
+
+.prankScreen h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: white;
+}
+
+.prankScreen h2 {
+    max-width: 750px;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    color: white;
+}
+
+.prankScreen button {
+    min-width: 150px;
+    padding: 14px 25px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.prankScreen button:hover {
+    background: #d9d9d9;
+}
+
+.sanemiPlaceholder {
+    width: min(350px, 85%);
+    height: 300px;
+    border: 2px dashed #aaa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #aaa;
+}
+
+.prankButtons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* CAPTCHA */
+
+.verificationScreen {
+    min-height: 500px;
+    background: #050505;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    gap: 18px;
+}
+
+#captchaCanvas {
+    width: min(320px, 90%);
+    height: auto;
+    border-radius: 8px;
+    border: 2px solid #aaa;
+}
+
+#captchaInput {
+    width: min(280px, 85%);
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #aaa;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+#captchaSubmit {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#captchaMessage {
+    min-height: 20px;
+    color: #ff8b9b;
+}
+
+/* ODD ONE OUT */
+
+.oddGrid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+    width: min(600px, 95%);
+}
+
+.oddCell {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 2px;
+    background: #291b3b;
+    color: white;
+    border: 1px solid #59416e;
+    border-radius: 5px;
+    font-size: clamp(12px, 2.5vw, 23px);
+    cursor: pointer;
+}
+
+.oddCell:hover {
+    background: #493263;
+}
+
+.oddCell.correct {
+    background: #267b49;
+}
+
+.oddCell.wrong {
+    background: #a83245;
+}
+
+#oddMessage {
+    min-height: 22px;
+    color: #b9eacb;
+}
+
+/* SEQUENCE CHALLENGE */
+
+#sequenceDisplay {
+    width: min(650px, 95%);
+    padding: 20px;
+    background: #21152e;
+    border: 1px solid #59416e;
+    border-radius: 10px;
+    color: #e5d5ff;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+#sequenceInput {
+    width: min(300px, 85%);
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #aaa;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+#sequenceSubmit {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#sequenceMessage {
+    min-height: 22px;
+    color: #ff8b9b;
+}
+
+/* SIMON SAYS */
+
+#simonGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(100px, 150px));
+    gap: 12px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.simonButton {
+    width: 100%;
+    aspect-ratio: 1;
+    border: 3px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.15s, filter 0.15s;
+}
+
+.simonButton[data-color="red"] {
+    background: #e74c5b;
+}
+
+.simonButton[data-color="green"] {
+    background: #2ecc71;
+}
+
+.simonButton[data-color="blue"] {
+    background: #3498db;
+}
+
+.simonButton[data-color="yellow"] {
+    background: #f1c40f;
+}
+
+.simonButton.active {
+    opacity: 1;
+    filter: brightness(1.6);
+    box-shadow: 0 0 25px white;
+}
+
+.simonButton:disabled {
+    cursor: default;
+}
+
+#simonLevel {
+    color: #e5d5ff;
+}
+
+#simonMessage {
+    min-height: 22px;
+    color: #ff8b9b;
+}
+
+/* UNSCRAMBLE CHALLENGE */
+
+#scrambledWord {
+    width: min(500px, 95%);
+    padding: 22px 12px;
+    background: #21152e;
+    border: 1px solid #59416e;
+    border-radius: 10px;
+    color: #e5d5ff;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    font-weight: bold;
+    letter-spacing: 4px;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+#unscrambleInput {
+    width: min(350px, 90%);
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #aaa;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+#unscrambleSubmit {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#unscrambleMessage {
+    min-height: 22px;
+    color: #ff8b9b;
+}
+
+#wordMatchIntro h2 {
+    max-width: 750px;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+#wordMatchIntro p {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: #d9c5ff;
+    text-align: center;
+}
+
+#wordMatchIntro button,
+#wordMatchCode button,
+#truthOrDareChallenge button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+#wordMatchCodeInput {
+    width: min(250px, 85%);
+    padding: 13px;
+    border-radius: 7px;
+    border: 1px solid #aaa;
+    text-align: center;
+    font-size: 1.3rem;
+    letter-spacing: 5px;
+}
+
+#wordMatchCodeMessage {
+    min-height: 22px;
+    color: #ff8b9b;
+}
+
+.truthDareButtons {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#truthPrompt,
+#darePrompt {
+    font-size: 1.2rem;
+    color: #e5d5ff;
+    text-align: center;
+}
+
+#finalCodeScreen h2,
+#finalRevealScreen h2 {
+    max-width: 750px;
+    text-align: center;
+}
+
+#finalCodeInput {
+    width: min(250px, 85%);
+    padding: 13px;
+    border-radius: 7px;
+    border: 1px solid #aaa;
+    text-align: center;
+    font-size: 1.3rem;
+    letter-spacing: 5px;
+}
+
+#finalCodeMessage {
+    min-height: 22px;
+    color: #ff8b9b;
+}
+
+#finalPassword {
+    max-width: 95%;
+    overflow-wrap: anywhere;
+    color: #e5d5ff;
+    text-align: center;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    text-shadow: 0 0 15px #b88aff;
+}
+
+.sanemiImage {
+    width: min(400px, 85%);
+    max-height: 400px;
+    object-fit: contain;
+    display: block;
+}

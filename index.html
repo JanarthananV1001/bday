@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diddy Party</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Opening recap -->
+    <section id="intro">
+
+        <div id="recap">
+            <h1>Wow, it's been a long year;</h1>
+        </div>
+
+        <button id="nextBtn">Next</button>
+
+        <button id="skipBtn">Skip</button>
+
+        <button id="continueBtn" hidden>Continue</button>
+
+    </section>
+
+    
+    
+    <section id="mainPage" hidden>
+
+        <div class="stars">✦　⋆　★　✧　⋆　✦</div>
+
+        <h1 id="birthdayTitle">
+            HAPPY BIRTHDAY ADDIEEEEEEEEEEEEEEEEEEEEE
+        </h1>
+
+        <p class="welcomeText">
+            Hope this site catches yo sight~
+        </p>
+
+        <nav class="tabs">
+
+            <button class="tabBtn active" data-tab="files">
+                Do you know me knowing you?
+            </button>
+
+            <button class="tabBtn" data-tab="quiz">
+                CLICK ME!
+            </button>
+
+            <button class="tabBtn filesTab" data-tab="surprise">
+                The Aditi files
+            </button>
+
+        </nav>
+
+        <div class="tabContent">
+
+            
+    
+    <section class="tabPanel" id="files">
+
+        <!-- Initial first-tab screen -->
+        <div id="filesLanding">
+            <h2>✦ hope this year treats ya better ✦</h2>
+        </div>
+
+        <!-- Quiz appears after clicking the tab -->
+        <div id="quizExperience" hidden>
+
+            <div id="quizRules">
+                <h2>LETS SEE IF ADDU KNOW HOW ALAN KNOWS ADDU</h2>
+
+                <p>
+                    You will be given a question. Choose the appropriate answer.
+                    If you match the answer with Alan's, you score a point!
+                    Let's begin
+                </p>
+
+                <button id="quizStartBtn">ok stfu</button>
+            </div>
+
+            <div id="quizGame" hidden>
+                <div class="quizInfo">
+                    <span id="questionNumber">QUESTION 1/10</span>
+                    <span id="quizScore">SCORE: 0</span>
+                </div>
+
+                <div class="questionBox">
+                    <h2 id="questionText"></h2>
+                </div>
+
+                <div id="optionsGrid" class="optionsGrid"></div>
+
+                <p id="quizFeedback"></p>
+
+                <button id="quizActionBtn">SUBMIT</button>
+            </div>
+
+            <div id="quizResult" hidden>
+                <h2>YOUR SCORE</h2>
+                <h1 id="finalScore">0 / 10</h1>
+                <h1 id="amazingText">AMAZING</h1>
+                <button id="quizHomeBtn">yay</button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="tabPanel" id="quiz" hidden>
+
+        <!-- Screen 1 -->
+        <div id="prankScreen1" class="prankScreen">
+            <h1>So obedient</h1>
+            <button id="getOutBtn">GET OUT</button>
+        </div>
+
+        <!-- Screen 2 -->
+        <div id="prankScreen2" class="prankScreen" hidden>
+            <h2>okok just kiddin. here, my final gift, i scouted some Sanemi pics just for you and made an album :3</h2>
+
+            <img src="sanemi_bait.webp" alt="Sanemi" class="sanemiImage">
+
+            <div class="prankButtons">
+                <button id="yayBtn">OMG YAY</button>
+                <button id="lesbianBtn">no ty im lesbian</button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Lesbian ending -->
+        <div id="prankScreen3" class="prankScreen" hidden>
+            <h1>Oh. welp my time wasted ig :+</h1>
+            <button class="prankHomeBtn">...</button>
+        </div>
+
+        <!-- Screen 4: Gooner ending -->
+        <div id="prankScreen4" class="prankScreen" hidden>
+            <h1>GOONER.</h1>
+            <button class="prankHomeBtn">...</button>
+        </div>
+
+    </section>
+
+    <section class="tabPanel" id="surprise" hidden>
+
+        <h2>✦ The Aditi files ✦</h2>
+
+        <!-- CAPTCHA CHALLENGE -->
+        <div id="captchaChallenge" class="verificationScreen">
+
+            <p id="captchaProgress">CAPTCHA 1 of 2</p>
+
+            <h2>Human verification</h2>
+            <p>Enter the characters shown in the image.</p>
+
+            <canvas id="captchaCanvas" width="320" height="110"></canvas>
+
+            <input
+                type="text"
+                id="captchaInput"
+                placeholder="Type here..."
+                autocomplete="off"
+            >
+
+            <p id="captchaMessage"></p>
+
+            <button id="captchaSubmit">Submit</button>
+
+        </div>
+        <!-- ODD ONE OUT CHALLENGE -->
+        <div id="oddOneOutChallenge" class="verificationScreen" hidden>
+
+            <p id="oddProgress">Round 1 of 2</p>
+
+            <h2>Find the odd one out</h2>
+
+            <div id="oddGrid" class="oddGrid"></div>
+
+            <p id="oddMessage"></p>
+
+        </div>
+        <!-- SEQUENCE CHALLENGE -->
+        <div id="sequenceChallenge" class="verificationScreen" hidden>
+
+            <p id="sequenceProgress">Question 1 of 2</p>
+
+            <h2 id="sequenceTitle">Find the missing number</h2>
+
+            <div id="sequenceDisplay"></div>
+
+            <input
+                type="text"
+                id="sequenceInput"
+                placeholder="Your answer..."
+                autocomplete="off"
+            >
+
+            <p id="sequenceMessage"></p>
+
+            <button id="sequenceSubmit">Submit</button>
+
+        </div>
+        <!-- SIMON SAYS CHALLENGE -->
+        <div id="simonChallenge" class="verificationScreen" hidden>
+
+            <p>Challenge 4</p>
+
+            <h2>Simon Says</h2>
+
+            <p>Follow the sequence pupsky</p>
+
+            <div id="simonGrid">
+
+                <button class="simonButton" data-color="red"></button>
+                <button class="simonButton" data-color="green"></button>
+                <button class="simonButton" data-color="blue"></button>
+                <button class="simonButton" data-color="yellow"></button>
+
+            </div>
+
+            <h3 id="simonLevel">Level 1 / 7</h3>
+
+            <p>Lets see if Addu rememememem</p>
+
+            <p id="simonMessage"></p>
+
+        </div>
+        <!-- UNSCRAMBLE CHALLENGE -->
+        <div id="unscrambleChallenge" class="verificationScreen" hidden>
+
+            <p id="unscrambleProgress">Word 1 of 5</p>
+
+            <h2>Unscramble these!</h2>
+
+            <p>Put the letters in the correct order.</p>
+
+            <div id="scrambledWord"></div>
+
+            <input
+                type="text"
+                id="unscrambleInput"
+                placeholder="Your answer..."
+                autocomplete="off"
+            >
+
+            <p id="unscrambleMessage"></p>
+
+            <button id="unscrambleSubmit">Submit</button>
+
+        </div>
+        <!-- WORD MATCHING INTRO -->
+        <div id="wordMatchIntro" class="verificationScreen" hidden>
+            <h2>now, time to associate words with yours truly~</h2>
+            <p>Meet me for the word matching game &gt;:3</p>
+            <button id="wordMatchFinished">finished game yay!!</button>
+        </div>
+
+        <!-- WORD MATCHING CODE -->
+        <div id="wordMatchCode" class="verificationScreen" hidden>
+            <h2>did you fr?</h2>
+            <p>enter code:</p>
+            <input
+                type="text"
+                id="wordMatchCodeInput"
+                placeholder="4-digit code"
+                maxlength="4"
+                inputmode="numeric"
+                autocomplete="off"
+            >
+            <p id="wordMatchCodeMessage"></p>
+            <button id="wordMatchCodeSubmit">Submit</button>
+        </div>
+
+        <!-- TRUTH OR DARE -->
+        <div id="truthOrDareChallenge" class="verificationScreen" hidden>
+            <h2>Truth or Dare?</h2>
+
+            <div class="truthDareButtons">
+                <button id="truthBtn">Truth</button>
+                <button id="dareBtn">Dare</button>
+                <button id="truthDareDone" hidden>I did it</button>
+            </div>
+
+            <p id="truthPrompt" hidden>Tell me how great my presents were~</p>
+            <p id="darePrompt" hidden>Dare you to glaze me</p>
+
+            
+        </div>
+        <!-- FINAL CODE -->
+        <div id="finalCodeScreen" class="verificationScreen" hidden>
+            <h2>did you really? enter the code then.</h2>
+
+            <input
+                type="text"
+                id="finalCodeInput"
+                placeholder="4-digit code"
+                maxlength="4"
+                inputmode="numeric"
+                autocomplete="off"
+            >
+
+            <p id="finalCodeMessage"></p>
+            <button id="finalCodeSubmit">Submit</button>
+        </div>
+
+        <!-- FINAL PASSWORD REVEAL -->
+        <div id="finalRevealScreen" class="verificationScreen" hidden>
+            <h2>ok. good job, addie, here is the password to access the files:</h2>
+
+            <button id="revealPasswordBtn">reveal</button>
+
+            <h1 id="finalPassword" hidden>99alanisthebest99</h1>
+
+            <button id="finalHomeBtn" hidden>ok</button>
+        </div>
+
+    </section>
+
+    </div>
+
+    <div class="stars">✧　★　⋆　✦　⋆　★</div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+</html>
